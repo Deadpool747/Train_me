@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Train Me</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidenav" id="sidenav">
+        <div class="brand">
+          <h1>Train Me</h1>
+          <p>Scenario Intelligence</p>
+        </div>
+
+        <div class="menu-section">
+          <h3>User</h3>
+          <button class="nav-link" data-page="landing">Landing</button>
+          <button class="nav-link" data-page="auth">Signup / Login</button>
+          <button class="nav-link" data-page="dashboard">Dashboard</button>
+          <button class="nav-link" data-page="session">Daily Session</button>
+          <button class="nav-link" data-page="results">Results</button>
+          <button class="nav-link" data-page="progress">Progress</button>
+          <button class="nav-link" data-page="achievements">Achievements</button>
+          <button class="nav-link" data-page="leaderboard">Leaderboard</button>
+          <button class="nav-link" data-page="profile">Profile</button>
+        </div>
+
+        <div class="menu-section">
+          <h3>Admin</h3>
+          <button class="nav-link admin-only" data-page="admin-dashboard">Admin Dashboard</button>
+          <button class="nav-link admin-only" data-page="admin-scenarios">Scenario Management</button>
+          <button class="nav-link admin-only" data-page="admin-analytics">Analytics</button>
+          <button class="nav-link admin-only" data-page="admin-users">User Management</button>
+        </div>
+      </aside>
+
+      <div class="main-wrap">
+        <header class="topbar">
+          <button id="menuToggleBtn" class="ghost menu-toggle">Menu</button>
+          <div class="title-block">
+            <h2 id="pageTitle">Landing</h2>
+            <p class="subtitle">Practice real-life decisions with personalized psychological feedback.</p>
+          </div>
+          <div class="topbar-actions">
+            <input id="apiBase" value="http://localhost:8000/api/v1" />
+            <button id="saveApiBtn" class="secondary">Save API</button>
+            <span id="identityBadge" class="badge hidden"></span>
+            <button id="logoutBtn" class="ghost hidden">Logout</button>
+          </div>
+        </header>
+
+        <main class="content">
+          <section id="page-landing" class="page active">
+            <div class="hero card">
+              <h2>Build Better Real-World Responses</h2>
+              <p>
+                Train emotional regulation, conflict handling, and ethical decisions with adaptive scenario drills and
+                behavioral insights over time.
+              </p>
+              <div class="hero-actions">
+                <button class="nav-jump" data-page="auth">Start Training</button>
+                <button class="nav-jump secondary" data-page="session">Open Daily Session</button>
+              </div>
+            </div>
+            <div class="grid-3">
+              <article class="card">
+                <h3>Adaptive Scenarios</h3>
+                <p>Scenario and options adapt to your profile, goals, and behavior patterns.</p>
+              </article>
+              <article class="card">
+                <h3>Psychology Explanations</h3>
+                <p>Explanations use grounded behavioral frameworks, with LLM enhancement.</p>
+              </article>
+              <article class="card">
+                <h3>Progress Intelligence</h3>
+                <p>Track trait movement, streaks, achievements, and ranking across sessions.</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="page-auth" class="page">
+            <h2>Authentication</h2>
+            <div class="grid-2">
+              <article class="card">
+                <h3>Create Account</h3>
+                <label>Email</label>
+                <input id="signupEmail" placeholder="you@example.com" />
+                <label>Password</label>
+                <input id="signupPassword" type="password" value="User123!" />
+                <label>Display Name</label>
+                <input id="signupDisplayName" placeholder="Your name" />
+                <label>Age</label>
+                <input id="signupAge" type="number" min="16" max="80" />
+                <label>Gender</label>
+                <select id="signupGender">
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="non_binary">Non-binary</option>
+                  <option value="prefer_not_say">Prefer not to say</option>
+                </select>
+                <label>Country</label>
+                <input id="signupCountry" value="GB" />
+                <label>Profession</label>
+                <input id="signupProfession" placeholder="e.g. Student, Engineer" />
+                <label>Primary Goal</label>
+                <select id="signupGoal">
+                  <option value="communication">Communication</option>
+                  <option value="leadership">Leadership</option>
+                  <option value="decision_making">Decision Making</option>
+                  <option value="emotional_regulation">Emotional Regulation</option>
+                  <option value="conflict_resolution">Conflict Resolution</option>
+                </select>
+                <label>Experience Level</label>
+                <select id="signupExperience">
+                  <option value="junior">Junior</option>
+                  <option value="mid">Mid</option>
+                  <option value="senior">Senior</option>
+                </select>
+                <label>Current Stress</label>
+                <select id="signupStress">
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <label>Role</label>
+                <select id="signupRole">
+                  <option value="user">User</option>
+                  <option value="admin">Admin</option>
+                </select>
+                <button id="signupBtn">Sign Up</button>
+              </article>
+
+              <article class="card">
+                <h3>Login</h3>
+                <label>Email</label>
+                <input id="loginEmail" value="user@trainme.local" />
+                <label>Password</label>
+                <input id="loginPassword" type="password" value="User123!" />
+                <button id="loginBtn">Login</button>
+                <p class="small">Admin: admin@trainme.local / Admin123!</p>
+              </article>
+            </div>
+          </section>
+
+          <section id="page-dashboard" class="page">
+            <h2>Dashboard</h2>
+            <div class="actions-row">
+              <button id="refreshDashboardBtn" class="secondary">Refresh Dashboard</button>
+            </div>
+            <div id="dashboardMetrics" class="metrics"></div>
+          </section>
+
+          <section id="page-session" class="page">
+            <h2>Daily Scenario Session</h2>
+            <div class="actions-row">
+              <button id="loadDailyBtn">Load Daily Session</button>
+            </div>
+            <div id="sessionWrap" class="hidden card session-card">
+              <p><span id="sessionBadge" class="badge"></span><span id="scenarioBadge" class="badge"></span></p>
+              <h3 id="scenarioTitle"></h3>
+              <p id="scenarioText"></p>
+              <div id="scenarioOptions"></div>
+              <label>Optional reasoning</label>
+              <textarea id="freeTextResponse" placeholder="Explain your reasoning..."></textarea>
+              <div class="actions-row">
+                <button id="submitAnswerBtn">Submit Answer</button>
+                <button id="nextScenarioBtn" class="secondary">Next</button>
+                <button id="completeSessionBtn" class="ghost">Complete Session</button>
+              </div>
+              <p id="sessionFeedback" class="feedback"></p>
+            </div>
+          </section>
+
+          <section id="page-results" class="page">
+            <h2>Explanation Results</h2>
+            <button id="loadResultsBtn" class="secondary">Load Explanations</button>
+            <div id="resultsList" class="stack mt"></div>
+          </section>
+
+          <section id="page-progress" class="page">
+            <h2>Progress Analytics</h2>
+            <button id="loadProgressBtn" class="secondary">Refresh Progress</button>
+            <div id="progressSummary" class="metrics mt"></div>
+            <h3>Behavioral Traits</h3>
+            <ul id="traitList" class="list"></ul>
+          </section>
+
+          <section id="page-achievements" class="page">
+            <h2>Achievements</h2>
+            <button id="loadAchievementsBtn" class="secondary">Refresh Achievements</button>
+            <div id="achievementsList" class="stack mt"></div>
+          </section>
+
+          <section id="page-leaderboard" class="page">
+            <h2>Leaderboards</h2>
+            <button id="loadLeaderboardBtn" class="secondary">Refresh Leaderboard</button>
+            <table class="mt">
+              <thead>
+                <tr><th>Rank</th><th>User</th><th>Score</th></tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </section>
+
+          <section id="page-profile" class="page">
+            <h2>User Profile</h2>
+            <div class="card">
+              <label>Display Name</label>
+              <input id="profileDisplayName" />
+              <label>Age</label>
+              <input id="profileAge" type="number" />
+              <label>Gender</label>
+              <select id="profileGender">
+                <option value="">Select</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="non_binary">Non-binary</option>
+                <option value="prefer_not_say">Prefer not to say</option>
+              </select>
+              <label>Country</label>
+              <input id="profileCountry" value="GB" />
+              <label>Profession</label>
+              <input id="profileProfession" />
+              <label>Primary Goal</label>
+              <select id="profileGoal">
+                <option value="communication">Communication</option>
+                <option value="leadership">Leadership</option>
+                <option value="decision_making">Decision Making</option>
+                <option value="emotional_regulation">Emotional Regulation</option>
+                <option value="conflict_resolution">Conflict Resolution</option>
+              </select>
+              <label>Experience Level</label>
+              <select id="profileExperience">
+                <option value="junior">Junior</option>
+                <option value="mid">Mid</option>
+                <option value="senior">Senior</option>
+              </select>
+              <label>Current Stress</label>
+              <select id="profileStress">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+              <button id="saveProfileBtn">Save Profile</button>
+            </div>
+          </section>
+
+          <section id="page-admin-dashboard" class="page admin-only">
+            <h2>Admin Dashboard</h2>
+            <button id="loadAdminHealthBtn" class="secondary">Refresh Admin Health</button>
+            <div id="adminHealth" class="metrics mt"></div>
+          </section>
+
+          <section id="page-admin-scenarios" class="page admin-only">
+            <h2>Scenario Management</h2>
+            <div class="grid-2">
+              <article class="card">
+                <h3>Create Category</h3>
+                <label>Name</label>
+                <input id="categoryName" />
+                <label>Description</label>
+                <input id="categoryDescription" />
+                <button id="createCategoryBtn">Create Category</button>
+              </article>
+              <article class="card">
+                <h3>Create Scenario</h3>
+                <label>Category ID</label>
+                <input id="scenarioCategoryId" type="number" />
+                <label>Title</label>
+                <input id="scenarioTitleInput" />
+                <label>Scenario Text</label>
+                <textarea id="scenarioTextInput"></textarea>
+                <button id="createScenarioBtn">Create Scenario</button>
+              </article>
+            </div>
+            <button id="loadScenariosBtn" class="secondary mt">Load Scenarios</button>
+            <ul id="scenarioList" class="list mt"></ul>
+          </section>
+
+          <section id="page-admin-analytics" class="page admin-only">
+            <h2>Analytics Dashboard</h2>
+            <button id="loadAdminAnalyticsBtn" class="secondary">Refresh Analytics</button>
+            <div id="adminAnalytics" class="metrics mt"></div>
+          </section>
+
+          <section id="page-admin-users" class="page admin-only">
+            <h2>User Management</h2>
+            <button id="loadAdminUsersBtn" class="secondary">Load Users</button>
+            <table class="mt">
+              <thead>
+                <tr><th>ID</th><th>Email</th><th>Role</th><th>Status</th></tr>
+              </thead>
+              <tbody id="adminUsersBody"></tbody>
+            </table>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <div id="onboardingModal" class="modal hidden">
+      <div class="modal-card">
+        <h3>Quick Personalization Setup</h3>
+        <p class="small">This helps the AI generate better scenario questions for you.</p>
+
+        <label>Age</label>
+        <input id="onboardingAge" type="number" min="16" max="80" />
+
+        <label>Gender</label>
+        <select id="onboardingGender">
+          <option value="">Select</option>
+          <option value="female">Female</option>
+          <option value="male">Male</option>
+          <option value="non_binary">Non-binary</option>
+          <option value="prefer_not_say">Prefer not to say</option>
+        </select>
+
+        <label>Country</label>
+        <input id="onboardingCountry" value="GB" />
+
+        <label>Profession</label>
+        <input id="onboardingProfession" placeholder="e.g. Product Manager" />
+
+        <label>Primary Goal</label>
+        <select id="onboardingGoal">
+          <option value="communication">Communication</option>
+          <option value="leadership">Leadership</option>
+          <option value="decision_making">Decision Making</option>
+          <option value="emotional_regulation">Emotional Regulation</option>
+          <option value="conflict_resolution">Conflict Resolution</option>
+        </select>
+
+        <label>Experience Level</label>
+        <select id="onboardingExperience">
+          <option value="junior">Junior</option>
+          <option value="mid">Mid</option>
+          <option value="senior">Senior</option>
+        </select>
+
+        <label>Current Stress</label>
+        <select id="onboardingStress">
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+
+        <div class="actions-row">
+          <button id="onboardingSaveBtn">Save and Continue</button>
+          <button id="onboardingSkipBtn" class="ghost">Skip for now</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="./config.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

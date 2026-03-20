@@ -1,0 +1,71 @@
+services:
+  db:
+    image: ankane/pgvector:latest
+    container_name: trainme-db
+    environment:
+      POSTGRES_DB: trainme
+      POSTGRES_USER: trainme
+      POSTGRES_PASSWORD: trainme
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ../database/migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  redis:
+    image: redis:7
+    container_name: trainme-redis
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: trainme-backend
+    depends_on:
+      - db
+      - redis
+    environment:
+      DATABASE_URL: postgresql+psycopg://trainme:trainme@db:5432/trainme
+      REDIS_URL: redis://redis:6379/0
+      APP_NAME: Train Me API
+      ENVIRONMENT: production
+      DEBUG: "false"
+      API_PREFIX: /api/v1
+      AUTH_SECRET_KEY: ${AUTH_SECRET_KEY}
+      AUTH_TOKEN_EXPIRY_MINUTES: 720
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      SEED_ON_STARTUP: "true"
+      LLM_PROVIDER: huggingface
+      HF_API_KEY: ${HF_API_KEY}
+      HF_MODEL: ${HF_MODEL:-Qwen/Qwen2.5-7B-Instruct}
+      HF_BASE_URL: https://router.huggingface.co/v1
+      HF_TIMEOUT_SECONDS: 35
+      HF_CACHE_TTL_SECONDS: 900
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ../web_app
+      dockerfile: Dockerfile
+    container_name: trainme-frontend
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    container_name: trainme-caddy
+    depends_on:
+      - backend
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  caddy_data:
+  caddy_config:
